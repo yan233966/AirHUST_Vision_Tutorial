@@ -1,11 +1,16 @@
-cmake_minimum_required(VERSION 3.12)
+cmake_minimum_required(VERSION 3.10)
 project(lab1_1)
 
-find_package(OpenCV REQUIRED) 
+set(CMAKE_CXX_STANDARD 11)
 
-set(sc_executable_name ${PROJECT_NAME})
-aux_source_directory(src sc_executable_source)
-add_executable(${sc_executable_name} ${sc_executable_source})
-target_include_directories(${sc_executable_name} BEFORE PUBLIC include)
-target_link_libraries(${sc_executable_name}  ${OpenCV_LIBS})
+# 查找OpenCV
+find_package(OpenCV REQUIRED)
 
+# 包含头文件
+include_directories(${OpenCV_INCLUDE_DIRS})
+
+# 创建可执行文件
+add_executable(lab1_1 src/main.cpp)
+
+# 链接OpenCV库
+target_link_libraries(lab1_1 ${OpenCV_LIBS})
